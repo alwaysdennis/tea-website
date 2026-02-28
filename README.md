@@ -64,6 +64,17 @@ git push -u origin main
 
 > 若用方法二，根目录要有 `index.html`，且 workflow 里 `path: "."` 已包含整站，无需改配置。
 
+### GitHub Pages 报错排查
+
+| 现象 | 处理方式 |
+|------|----------|
+| **Resource not accessible by integration** / 权限错误 | 仓库 **Settings → Actions → General**，拉到 **Workflow permissions**，勾选 **Read and write permissions**，保存。 |
+| **404 / 页面空白** | **Settings → Pages**，**Source** 必须选 **GitHub Actions**（不要选 Deploy from a branch）。 |
+| **No such file or directory** | 确认仓库根目录有 `index.html`，且 workflow 中 `path: .` 未改。 |
+| **Deploy job 一直不跑** | 确认代码在 `main` 分支并已推送；或到 **Actions** 页手动点 **Run workflow**。 |
+
+改完设置后，到 **Actions** 里重新运行一次 “Deploy to GitHub Pages” 即可。站点地址：`https://alwaysdennis.github.io/tea-website/`。
+
 ## 技术说明
 
 - 纯 HTML + CSS + 少量 JavaScript
